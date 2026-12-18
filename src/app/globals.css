@@ -1,0 +1,852 @@
+:root {
+  --aura-bg: #000000;
+  --aura-c1: #023e8a;
+  --aura-c2: #0077b6;
+  --aura-c3: #00b4d8;
+  --aura-c4: #03045e;
+  --aura-speed: 1;
+  --aura-intensity: 1;
+  --aura-angle: 35deg;
+
+  --glass-bg: rgba(14, 14, 18, 0.48);
+  --glass-bg-hover: rgba(28, 28, 34, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-text: rgba(255, 255, 255, 0.92);
+  --glass-muted: rgba(255, 255, 255, 0.56);
+  --glass-pill-active: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.38);
+}
+
+.theme-light {
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-hover: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(15, 23, 42, 0.09);
+  --glass-text: rgba(12, 14, 20, 0.9);
+  --glass-muted: rgba(12, 14, 20, 0.52);
+  --glass-pill-active: rgba(12, 14, 20, 0.09);
+  --glass-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--aura-bg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 1.5px solid var(--glass-text);
+  outline-offset: 2px;
+}
+
+/* Full-Viewport Gradient Stage */
+.aura-root {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--glass-text);
+}
+
+.aura-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.aura-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ambient UI Layer */
+.aura-ui-layer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(20px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.aura-topbar,
+.aura-bottom-zone,
+.aura-status-toast {
+  pointer-events: auto;
+}
+
+/* Top Bar */
+.aura-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.aura-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.aura-wordmark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.aura-logo-svg {
+  height: 12px;
+  width: auto;
+  display: block;
+}
+
+.aura-brand-sep {
+  color: var(--glass-muted);
+  font-size: 12px;
+}
+
+.aura-active-info {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.aura-active-name {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.aura-active-cat {
+  font-size: 11px;
+  color: var(--glass-muted);
+}
+
+.aura-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aura-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.aura-icon-btn:hover {
+  background: var(--glass-bg-hover);
+  transform: translateY(-1px);
+}
+
+.aura-icon-btn.is-active {
+  background: var(--glass-pill-active);
+}
+
+.aura-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Export Menu */
+.aura-export-wrap {
+  position: relative;
+}
+
+.aura-export-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 196px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aura-export-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.18s ease;
+}
+
+.aura-export-item:hover:not(:disabled) {
+  background: var(--glass-pill-active);
+}
+
+.aura-export-item:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Status Toast */
+.aura-status-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Bottom Zone */
+.aura-bottom-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.aura-dock-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+/* Floating Main Dock */
+.aura-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  max-width: calc(100vw - 32px);
+}
+
+.aura-dock-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.aura-dock-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--glass-text);
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.aura-dock-btn:hover {
+  background: var(--glass-pill-active);
+}
+
+.aura-dock-btn.is-active {
+  background: var(--glass-pill-active);
+}
+
+.aura-play-btn {
+  background: var(--glass-pill-active);
+}
+
+.aura-dock-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--glass-border);
+  flex-shrink: 0;
+}
+
+/* Category Strip */
+.aura-category-strip {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px;
+}
+
+.aura-category-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.aura-cat-pill {
+  position: relative;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--glass-muted);
+  transition: color 0.2s ease;
+}
+
+.aura-cat-pill:hover {
+  color: var(--glass-text);
+}
+
+.aura-cat-pill.is-active {
+  color: var(--glass-text);
+}
+
+.aura-cat-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--glass-pill-active);
+  z-index: 0;
+}
+
+.aura-cat-pill-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Settings Panel */
+.aura-settings-panel {
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.aura-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.aura-panel-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--glass-muted);
+}
+
+.aura-mini-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--glass-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.aura-mini-close:hover {
+  background: var(--glass-pill-active);
+  color: var(--glass-text);
+}
+
+.aura-settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.aura-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aura-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.aura-inline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aura-slider-val {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--glass-muted);
+}
+
+.aura-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--glass-pill-active);
+  cursor: pointer;
+}
+
+.aura-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--glass-text);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.aura-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.aura-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--glass-text);
+}
+
+.aura-settings-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.aura-pill-action {
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--glass-pill-active);
+  transition: opacity 0.18s ease;
+}
+
+.aura-pill-action:hover {
+  opacity: 0.85;
+}
+
+/* Developer Attribution (inside Settings) */
+.aura-dev-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  margin-top: 2px;
+  border-top: 1px solid var(--glass-border);
+  font-size: 11.5px;
+  color: var(--glass-muted);
+}
+
+.aura-dev-label {
+  color: var(--glass-text);
+  font-weight: 500;
+}
+
+.aura-dev-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aura-dev-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--glass-muted);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.aura-dev-text-link:hover {
+  color: var(--glass-text);
+}
+
+.aura-dev-badge {
+  position: fixed;
+  right: 28px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  font-size: 11.5px;
+  font-weight: 500;
+  pointer-events: auto;
+  z-index: 12;
+}
+
+.aura-dev-badge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--glass-text);
+  text-decoration: none;
+}
+
+.aura-dev-badge-link:hover,
+.aura-dev-badge-icon:hover {
+  opacity: 0.78;
+}
+
+.aura-dev-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--glass-text);
+}
+
+@media (max-width: 1160px) {
+  .aura-dev-badge {
+    display: none;
+  }
+}
+
+/* Presets Library Drawer */
+.aura-library-drawer {
+  width: min(860px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.aura-library-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aura-filter-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--glass-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.aura-filter-chip:hover {
+  color: var(--glass-text);
+}
+
+.aura-filter-chip.is-active {
+  background: var(--glass-pill-active);
+  color: var(--glass-text);
+}
+
+.aura-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.aura-library-grid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.aura-library-grid::-webkit-scrollbar-thumb {
+  background: var(--glass-pill-active);
+  border-radius: 999px;
+}
+
+.aura-preset-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(128, 128, 128, 0.06);
+  border: 1px solid transparent;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.aura-preset-card:hover {
+  background: var(--glass-pill-active);
+}
+
+.aura-preset-card.is-active {
+  border-color: var(--glass-text);
+  background: var(--glass-pill-active);
+}
+
+.aura-preset-thumb {
+  display: block;
+  width: 100%;
+  height: 52px;
+  border-radius: 9px;
+  background-color: var(--p-bg);
+  background-image:
+    radial-gradient(circle at 22% 30%, var(--p-c1) 0%, transparent 62%),
+    radial-gradient(circle at 78% 28%, var(--p-c2) 0%, transparent 60%),
+    radial-gradient(circle at 60% 80%, var(--p-c3) 0%, transparent 64%),
+    radial-gradient(circle at 25% 75%, var(--p-c4) 0%, transparent 60%);
+  background-size: 160% 160%;
+  animation: auraThumbDrift 7s ease-in-out infinite alternate;
+}
+
+.aura-preset-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.aura-preset-name {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aura-preset-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.aura-swatch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes auraThumbDrift {
+  0% {
+    background-position: 0% 30%;
+  }
+  100% {
+    background-position: 100% 70%;
+  }
+}
+
+/* Responsive Adjustments: Tablet, Mobile, Foldables, Short Landscape, & 4K/TV */
+@media (max-width: 768px) {
+  .aura-ui-layer {
+    padding: max(14px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+  }
+
+  .aura-active-cat,
+  .aura-brand-sep {
+    display: none;
+  }
+
+  .aura-brand {
+    padding: 7px 12px;
+    gap: 8px;
+  }
+
+  .aura-dock {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .aura-cat-pill {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  .aura-library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    max-height: 185px;
+  }
+}
+
+/* Narrow phones & Fold cover displays (<= 540px) */
+@media (max-width: 540px) {
+  .aura-active-info {
+    display: none;
+  }
+
+  .aura-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .aura-dock {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 22px;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .aura-dock-divider {
+    display: none;
+  }
+
+  .aura-category-strip {
+    order: -1;
+    width: 100%;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+}
+
+/* Ultra-narrow Fold cover screens (<= 340px) */
+@media (max-width: 340px) {
+  .aura-logo-svg {
+    height: 10px;
+  }
+
+  .aura-top-actions {
+    gap: 5px;
+  }
+
+  .aura-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Short landscape phones & dual-screen half-height */
+@media (max-height: 540px) {
+  .aura-library-grid {
+    max-height: 130px;
+  }
+
+  .aura-settings-panel {
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+  }
+}
+
+/* Large 4K monitors & TVs (>= 1920px) */
+@media (min-width: 1920px) {
+  .aura-ui-layer {
+    padding: 36px 44px;
+  }
+
+  .aura-brand {
+    padding: 10px 20px;
+  }
+
+  .aura-logo-svg {
+    height: 14px;
+  }
+
+  .aura-active-name {
+    font-size: 15px;
+  }
+
+  .aura-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .aura-dock {
+    padding: 9px 14px;
+    gap: 12px;
+  }
+
+  .aura-cat-pill {
+    padding: 8px 15px;
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-preset-thumb {
+    animation: none;
+  }
+}
